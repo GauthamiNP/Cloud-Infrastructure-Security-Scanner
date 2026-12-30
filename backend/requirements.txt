@@ -1,0 +1,5 @@
+checkov==3.4.20
+fastapi==0.170.1
+python-multipart==0.0.37
+reportlab==5.2.0
+uvicorn==0.58.0

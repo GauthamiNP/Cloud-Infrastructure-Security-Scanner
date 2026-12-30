@@ -1,0 +1,12 @@
+.git
+.github
+**/node_modules
+**/dist
+**/dist-demo
+**/demo-public
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+backend/tests
+data

@@ -1,0 +1,11 @@
+services:
+  scanner:
+    build: .
+    ports:
+      # Only this computer can open it. The scanner has no login.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - scans:/data
+
+volumes:
+  scans:

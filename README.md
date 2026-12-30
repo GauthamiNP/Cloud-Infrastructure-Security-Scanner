@@ -2,6 +2,8 @@
 
 Finds security problems in Terraform code for AWS before it is deployed. It runs [Checkov](https://www.checkov.io) together with custom Python rules, rates each problem, explains how to fix it, and shows how the score changes once you do.
 
+**[Try the public demo](https://gauthaminp.github.io/Cloud-Infrastructure-Security-Scanner/)**, which shows sample results for an insecure setup and its fixed version.
+
 Everything runs on your computer. Uploaded code is stored in a local SQLite file and is not sent anywhere.
 
 ## Run it
@@ -95,7 +97,7 @@ GitHub Actions runs these on every push, along with `terraform validate` on both
 
 ## Public demo
 
-`demo.yml` publishes a static version of the dashboard with real results for both samples to GitHub Pages, which is free for public repositories. Turn it on once under **Settings > Pages > Source: GitHub Actions**. To build it yourself:
+`demo.yml` publishes a static version of the dashboard with real results for both samples to GitHub Pages, which is free for public repositories. In a copy of this repository, turn it on once under **Settings > Pages > Source: GitHub Actions**. To build it yourself:
 
 ```sh
 cd backend && python -m app.demo ../frontend/demo-public/demo

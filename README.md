@@ -82,7 +82,37 @@ Each finding costs points: critical 25, high 10, medium 4, low 1, info 0. The sc
 - The custom rules and the severity catalog cover AWS only.
 - There is no login. Docker makes it available to your own computer only, so do not expose it to a network.
 
+## How well it finds problems
+
+The custom rules are measured against [hand-written labels](evaluation/labels.json) on 122 resources with 50 known problems:
+
+| Precision | Recall |
+| --- | --- |
+| 96% (2 false alarms) | 88% (6 missed) |
+
+[The full result](evaluation/RESULTS.md) lists every miss and false alarm. The examples were written for this project and include cases chosen because they are hard to read from code, so these numbers show the rules' known limits, not how they would do on other people's Terraform. Checkov's findings are not part of the measurement. A test fails when a rule change alters the result.
+
+Between the two samples, the full scan goes from 59 findings (10 critical, 5 high) to 16 (none above low).
+
+## AWS sandbox
+
+[`sandbox/`](sandbox) is a small, corrected setup (VPC, security groups, S3 and IAM) that can be applied to a real AWS account, checked against its code and deleted again, for less than one cent. It has not been applied to a real account yet.
+
 ## How it fits together
+
+```mermaid
+flowchart LR
+  tf[Terraform files] --> api[FastAPI backend]
+  api --> rules[Custom Python rules]
+  api --> checkov[Checkov]
+  rules --> merge[Merge, rate and score]
+  checkov --> merge
+  merge --> ui[React dashboard]
+  merge --> reports[PDF, Markdown, JSON, SARIF]
+  merge --> gate[GitHub Actions gate]
+  gate -->|sample results| pages[GitHub Pages demo]
+  gate -.->|corrected setup only| sandbox[Temporary AWS sandbox]
+```
 
 ```
 samples/           the same example shop, insecure and fixed
@@ -100,7 +130,10 @@ backend/app/
   reports.py       PDF, Markdown, JSON and SARIF
   cli.py           command line
   demo.py          sample results for the public demo
+  evaluate.py      precision and recall of the custom rules
 frontend/          React dashboard
+evaluation/        labeled examples and the measured result
+sandbox/           the AWS sandbox and its checks
 .github/workflows/ tests, security gate, demo publishing
 ```
 
@@ -113,7 +146,7 @@ cd backend && pytest && ruff check .
 cd frontend && npm test
 ```
 
-GitHub Actions runs these on every push, along with `terraform validate` on both samples, a Docker build, and the scanner itself as a gate: the fixed sample must pass and the insecure one must fail.
+GitHub Actions runs these on every push, along with `terraform validate` on both samples and the sandbox, a Docker build, and the scanner itself as a gate: the fixed sample and the sandbox must pass and the insecure one must fail.
 
 ## Public demo
 

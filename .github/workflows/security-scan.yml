@@ -38,6 +38,9 @@ jobs:
       - name: Fail on high or critical problems
         working-directory: backend
         run: python -m app.cli "../$TARGET" --fail-on high
+      - name: Check the AWS sandbox before anyone applies it
+        working-directory: backend
+        run: python -m app.cli ../sandbox --fail-on low
       - name: Check that the gate catches the insecure sample
         working-directory: backend
         run: |

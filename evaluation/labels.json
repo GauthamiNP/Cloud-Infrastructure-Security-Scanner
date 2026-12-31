@@ -1,0 +1,51 @@
+{
+  "evaluation/cases": {
+    "aws_iam_policy.admin": ["IAM-001"],
+    "aws_iam_policy.escalation": ["IAM-003"],
+    "aws_iam_user_policy.everything_but_iam": ["IAM-007"],
+    "aws_iam_role.anyone": ["IAM-004"],
+    "aws_iam_role.weak_condition": ["IAM-004"],
+    "aws_iam_group_policy_attachment.admins": ["IAM-005"],
+    "aws_iam_access_key.ci": ["IAM-006"],
+    "aws_security_group.ssh": ["NET-001"],
+    "aws_vpc_security_group_ingress_rule.redis": ["NET-002"],
+    "aws_security_group.website": ["NET-005"],
+    "aws_security_group_rule.all_ports": ["NET-003"],
+    "aws_security_group.jenkins": ["NET-004"],
+    "aws_security_group.split_range": ["NET-001"],
+    "aws_security_group.function_call": ["NET-001"],
+    "aws_lb_listener.plain": ["NET-007"],
+    "aws_s3_bucket.public_acl": ["STO-001", "STO-003"],
+    "aws_s3_bucket_public_access_block.open_policy": ["STO-003"],
+    "aws_s3_bucket_policy.open_policy": ["STO-002"],
+    "aws_db_instance.public": ["SEC-001", "STO-004", "STO-005"],
+    "aws_ebs_volume.plain": ["STO-005"],
+    "aws_instance.old": ["NET-006", "SEC-002"],
+    "aws_launch_template.optional_tokens": ["SEC-002"],
+    "aws_instance.user_data": ["SEC-001"],
+    "aws_secretsmanager_secret_version.literal": ["SEC-001"]
+  },
+  "evaluation/cases/account_block": {},
+  "evaluation/cases/module": {
+    "aws_security_group.ssh": ["NET-001"]
+  },
+  "samples/insecure": {
+    "aws_iam_role.deploy": ["IAM-004"],
+    "aws_iam_role_policy.deploy": ["IAM-001"],
+    "aws_iam_role_policy_attachment.app": ["IAM-005"],
+    "data.aws_iam_policy_document.app": ["IAM-002", "IAM-003"],
+    "aws_iam_access_key.backup": ["IAM-006"],
+    "aws_security_group.web": ["NET-001", "NET-005"],
+    "aws_security_group_rule.database": ["NET-002"],
+    "aws_security_group.internal": ["NET-003"],
+    "aws_lb_listener.shop": ["NET-007"],
+    "aws_instance.app": ["NET-006", "SEC-002", "STO-005"],
+    "aws_s3_bucket.assets": ["STO-003"],
+    "aws_s3_bucket_acl.assets": ["STO-001"],
+    "aws_s3_bucket_public_access_block.orders": ["STO-003"],
+    "aws_s3_bucket_policy.orders": ["STO-002"],
+    "aws_db_instance.shop": ["SEC-001", "STO-004", "STO-005"]
+  },
+  "samples/secure": {},
+  "sandbox": {}
+}

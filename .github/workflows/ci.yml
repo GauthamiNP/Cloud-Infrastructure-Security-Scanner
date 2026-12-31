@@ -45,14 +45,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        sample: [insecure, secure]
+        folder: [samples/insecure, samples/secure, sandbox]
     steps:
       - uses: actions/checkout@v6
       - uses: hashicorp/setup-terraform@v3
       - run: terraform fmt -check
-        working-directory: samples/${{ matrix.sample }}
+        working-directory: ${{ matrix.folder }}
       - run: terraform init -backend=false && terraform validate
-        working-directory: samples/${{ matrix.sample }}
+        working-directory: ${{ matrix.folder }}
+
+  sandbox-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: shellcheck sandbox/sandbox.sh
 
   docker:
     runs-on: ubuntu-latest

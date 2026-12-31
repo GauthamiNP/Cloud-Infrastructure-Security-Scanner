@@ -1,10 +1,30 @@
 # Cloud Infrastructure Security Scanner
 
+[![CI](https://github.com/GauthamiNP/Cloud-Infrastructure-Security-Scanner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GauthamiNP/Cloud-Infrastructure-Security-Scanner/actions/workflows/ci.yml)
+[![Terraform security scan](https://github.com/GauthamiNP/Cloud-Infrastructure-Security-Scanner/actions/workflows/security-scan.yml/badge.svg?branch=main)](https://github.com/GauthamiNP/Cloud-Infrastructure-Security-Scanner/actions/workflows/security-scan.yml)
+[![Public demo](https://github.com/GauthamiNP/Cloud-Infrastructure-Security-Scanner/actions/workflows/demo.yml/badge.svg?branch=main)](https://github.com/GauthamiNP/Cloud-Infrastructure-Security-Scanner/actions/workflows/demo.yml)
+
 Finds security problems in Terraform code for AWS before it is deployed. It runs [Checkov](https://www.checkov.io) together with custom Python rules, rates each problem, explains how to fix it, and shows how the score changes once you do.
 
 **[Try the public demo](https://gauthaminp.github.io/Cloud-Infrastructure-Security-Scanner/)**, which shows sample results for an insecure setup and its fixed version.
 
+![The findings page: a score of 10 out of 100, a map of the problem lines in each file, and a finding with its fix](docs/screenshots/findings.png)
+
 Everything runs on your computer. Uploaded code is stored in a local SQLite file and is not sent anywhere.
+
+## Screenshots
+
+**Compare the score before and after your fixes**
+
+![The compare page: the score rises from 10 to 97, with findings by severity before and after](docs/screenshots/compare.png)
+
+**Upload your own files**
+
+![The upload page, which takes Terraform files, a folder or a zip](docs/screenshots/upload.png)
+
+**Download a report**
+
+<img src="docs/screenshots/report.png" alt="The first page of a PDF report, listing critical findings with the code that fixes them" width="640">
 
 ## Run it
 
